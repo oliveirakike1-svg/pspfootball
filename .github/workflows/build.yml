@@ -1,0 +1,28 @@
+
+name: Build PSP FOOTBALL 27
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: pspdev/pspdev:latest
+
+    steps:
+      - name: Baixar codigo do projeto
+        uses: actions/checkout@v4
+
+      - name: Compilar jogo para PSP
+        run: make
+
+      - name: Guardar EBOOT.PBP
+        uses: actions/upload-artifact@v4
+        with:
+          name: PSP-FOOTBALL-27
+          path: EBOOT.PBP
+          if-no-files-found: error
+          
